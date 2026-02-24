@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panaiote</title>
+
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>PANAIOTE</h2>
+        <ul>
+            <li><i class="fas fa-chart-line"></i> Dashboard</li>
+            <li><i class="fas fa-arrow-up"></i> Receitas</li>
+            <li><i class="fas fa-arrow-down"></i> Despesas</li>
+        </ul>
+    </div>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <div class="main">
+
+        <h2>Controle Financeiro</h2>
+
+        <!-- RESUMO -->
+        <div class="resumo-grid">
+            <div class="resumo-card receita">
+                Receita
+                <p id="totalReceita">R$ 0.00</p>
+            </div>
+
+            <div class="resumo-card despesa">
+                Despesa
+                <p id="totalDespesa">R$ 0.00</p>
+            </div>
+
+            <div class="resumo-card saldo">
+                Saldo
+                <p id="saldo">R$ 0.00</p>
+            </div>
+        </div>
+
+        <!-- RECEITA -->
+        <div class="card">
+            <h3><i class="fas fa-plus-circle"></i> Adicionar Receita</h3>
+            <input type="number" id="receita" placeholder="Valor">
+            <button onclick="adicionarReceita()">Adicionar Receita</button>
+        </div>
+
+        <!-- DESPESA -->
+        <div class="card">
+            <h3><i class="fas fa-minus-circle"></i> Adicionar Despesa</h3>
+            <input type="number" id="despesa" placeholder="Valor">
+
+            <select id="categoria">
+                <option>Supermercado</option>
+                <option>Transporte</option>
+                <option>Lazer</option>
+                <option>Saúde</option>
+                <option>Casa</option>
+                <option>Outros</option>
+            </select>
+
+            <button onclick="adicionarDespesa()">Adicionar Despesa</button>
+        </div>
+
+        <!-- HISTÓRICO -->
+        <div class="card">
+            <h3><i class="fas fa-history"></i> Histórico</h3>
+
+            <select id="filtroMes" onchange="filtrarPorMes()">
+                <option value="todos">Todos os meses</option>
+            </select>
+
+            <button onclick="resetarMes()">Resetar Mês Atual</button>
+
+            <ul id="historico"></ul>
+        </div>
+
+        <!-- GRÁFICO -->
+        <div class="card">
+            <h3><i class="fas fa-chart-pie"></i> Distribuição</h3>
+            <canvas id="grafico"></canvas>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
